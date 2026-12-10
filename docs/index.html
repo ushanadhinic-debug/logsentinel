@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LogSentinel - Log Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>LogSentinel</h1>
+    <p>Defensive log analyzer for SSH auth logs and web access logs.</p>
+    <p class="privacy">Your log never leaves this page: analysis runs in your browser
+      and the page's security policy blocks all network requests.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Add a log</h2>
+      <label for="logfile">Upload a .log / .txt file (max 5 MB)</label>
+      <input type="file" id="logfile" accept=".log,.txt,text/plain" />
+      <label for="logtext">...or paste log lines</label>
+      <textarea id="logtext" rows="8" spellcheck="false"
+                placeholder="Paste SSH auth.log or Apache/Nginx access.log lines here"></textarea>
+      <div class="row">
+        <button id="sample" type="button" class="secondary">Load sample log</button>
+        <button id="analyze" type="button">Analyze</button>
+      </div>
+      <p class="hint">Only analyse logs from systems you own or are authorised to test.
+        The sample uses synthetic data and documentation IP ranges.</p>
+      <p id="message" class="message" role="alert"></p>
+    </section>
+
+    <section id="results" class="hidden">
+      <h2>2. Results</h2>
+      <div id="summary" class="card"></div>
+      <div id="findings"></div>
+      <div id="topips" class="card"></div>
+      <button id="download" type="button" class="secondary">Download JSON report</button>
+    </section>
+  </main>
+
+  <footer>LogSentinel v1.0.0 &middot; Codomax Cybersecurity Capstone</footer>
+  <script src="app.js"></script>
+</body>
+</html>
