@@ -74,12 +74,17 @@ The same synthetic logs (163 lines) were analysed with the Python tool and with 
 
 ## 8. My own run on Android (Termux)
 
-> Fill this in after running the tests on your phone, then keep it in the repo.
-
-Date: `____`  Device / Python version: `____`
+Date: 10 December 2026 · Device: Android phone, Termux · Python 3.13.13
 
 ```
-<paste the output of:  python -m unittest discover tests  >
+$ python --version
+Python 3.13.13
+$ python -m unittest discover tests
+...............................
+----------------------------------------------------------------------
+Ran 31 tests in 0.046s
+
+OK
 ```
 
 Screenshots of the report: see `README.md` / demo video.
